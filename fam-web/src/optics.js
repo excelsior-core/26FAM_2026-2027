@@ -9,11 +9,9 @@ const quadVertex = `
 export class Optics {
   constructor(renderer) {
     this.renderer=renderer;
-    const gl=renderer.getContext();
     const hdr=renderer.extensions.has('EXT_color_buffer_float');
     const type=hdr ? T.HalfFloatType : T.UnsignedByteType;
-    const samples=gl.getInternalformatParameter(gl.RENDERBUFFER,hdr?gl.RGBA16F:gl.RGBA8,gl.SAMPLES);
-    this.beauty=new T.WebGLRenderTarget(1,1,{type,samples:Math.min(4,samples[0] || 0)});
+    this.beauty=new T.WebGLRenderTarget(1,1,{type,minFilter:T.LinearFilter,magFilter:T.LinearFilter});
     this.levels=Array.from({length:2},()=>new T.WebGLRenderTarget(1,1,{type,depthBuffer:false}));
     this.scene=new T.Scene();
     this.camera=new T.Camera();
@@ -50,15 +48,23 @@ export class Optics {
         vec4 surface=texture2D(src,st);
         vec3 bloom=texture2D(nearGlow,st).rgb*strength;
         float haze=1.-exp(-max(bloom.r,max(bloom.g,bloom.b))*1.9);
-        float coverage=surface.a+(1.-surface.a)*haze;
-        gl_FragColor=vec4((surface.rgb+bloom)/max(.0001,coverage),coverage);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
+        vec3 lit=surface.rgb/max(.0001,surface.a)+bloom;
+        vec3 glow=bloom/max(.0001,haze);
+        #ifdef TONE_MAPPING
+          lit=toneMapping(lit);
+          glow=toneMapping(glow);
+        #endif
+        // Composite in display space so partial coverage cannot brighten the silhouette.
+        lit=linearToOutputTexel(vec4(lit,1.)).rgb;
+        glow=linearToOutputTexel(vec4(glow,1.)).rgb;
+        float glowCoverage=(1.-surface.a)*haze;
+        gl_FragColor=vec4(lit*surface.a+glow*glowCoverage,surface.a+glowCoverage);
       }`);
   }
 
   resize(w,h) {
-    this.beauty.setSize(w,h);
+    // Linear sampling averages four subpixels without a multisampled HDR resolve.
+    this.beauty.setSize(w*2,h*2);
     for(const level of this.levels){
       w=Math.max(1,Math.ceil(w/2));
       h=Math.max(1,Math.ceil(h/2));
@@ -74,7 +80,8 @@ export class Optics {
     let src=this.beauty;
     for(const level of this.levels) {
       this.down.uniforms.src.value=src.texture;
-      this.down.uniforms.stepUV.value.set(1.45/src.width,1.45/src.height);
+      const radius=src===this.beauty?2.9:1.45;
+      this.down.uniforms.stepUV.value.set(radius/src.width,radius/src.height);
       this.down.uniforms.cut.value=src===this.beauty?1:0;
       r.setRenderTarget(level);
       r.render(this.scene,this.camera);
