@@ -1,6 +1,7 @@
 import {icon,escape as e} from './icons.js';
 import {fetchObject} from './crypto.js';
 import {DOCX_MIME,attachmentLabel,downloadName} from './document-names.js';
+import {renderPDF} from './pdf-viewer.js';
 let generation=0,cleanups=[],popups=[];
 const $=s=>document.querySelector(s),root=new URL('../',import.meta.url);
 const url=p=>new URL(p,root).href;
@@ -107,7 +108,11 @@ export async function showReader(record,keys,{attachment,saved=false,onSave,toas
         downloadButton.disabled=false;
         downloadButton.onclick=()=>download(record,a,bytes);
         let preview;
-        if(a.mime==='application/pdf')await showPDF(bytes,mine,stage);
+        if(a.mime==='application/pdf'){
+          const controller=new AbortController();
+          cleanups.push(()=>controller.abort());
+          await renderPDF(stage,bytes,controller.signal);
+        }
         else{
           const note=a.mime==='text/html';
           if(!note&&!a.preview){
@@ -152,21 +157,4 @@ function compactNotePreview(preview){
     '.topbar .wordmark{font-size:24px}.topbar .wordmark span,.topbar .pdf-button span{display:none}'+
     '.topbar .top-actions{flex-wrap:nowrap;gap:10px}.topbar .pdf-button{padding:5px 9px}'+
     '}</style></head>');
-}
-async function showPDF(bytes,mine,stage){
-  const pdf=await import('../vendor/pdfjs/legacy/build/pdf.mjs');if(mine!==generation)return;pdf.GlobalWorkerOptions.workerSrc=url('vendor/pdfjs/legacy/build/pdf.worker.mjs');
-  const task=pdf.getDocument({data:new Uint8Array(bytes.slice(0)),cMapUrl:url('vendor/pdfjs/cmaps/'),cMapPacked:true,standardFontDataUrl:url('vendor/pdfjs/standard_fonts/'),wasmUrl:url('vendor/pdfjs/wasm/'),isEvalSupported:false});
-  let alive=true,observer,resize,timer;const renderTasks=new Map();cleanups.push(()=>{alive=false;clearTimeout(timer);observer?.disconnect();resize?.disconnect();renderTasks.forEach(t=>t.cancel());Promise.resolve(task.destroy()).catch(()=>{});});
-  const doc=await task.promise;if(!alive||mine!==generation)return;
-  stage.innerHTML=`<div class="pdf-toolbar"><span>PDF · ${doc.numPages} стр.</span><label>Страница <input type="number" min="1" max="${doc.numPages}" value="1" aria-label="Страница PDF"></label><button class="pdf-go" aria-label="Перейти к странице PDF">Перейти</button></div><div class="pdf-pages"></div>`;
-  const container=stage.querySelector('.pdf-pages'),visible=new Set(),elements=[];let width=0;
-  async function renderPage(el){const n=Number(el.dataset.page),targetWidth=Math.max(100,Math.min(container.clientWidth-24,1200));if(el.dataset.width===String(targetWidth))return;el.dataset.width=String(targetWidth);renderTasks.get(n)?.cancel();
-    try{const page=await doc.getPage(n);if(!alive||mine!==generation||el.dataset.width!==String(targetWidth))return;const base=page.getViewport({scale:1}),vp=page.getViewport({scale:targetWidth/base.width}),canvas=document.createElement('canvas'),ratio=Math.min(devicePixelRatio,1.5);canvas.width=Math.floor(vp.width*ratio);canvas.height=Math.floor(vp.height*ratio);canvas.setAttribute('aria-label',`Страница ${n}`);el.replaceChildren(canvas);el.style.minHeight='0';const renderTask=page.render({canvasContext:canvas.getContext('2d'),viewport:vp,transform:[ratio,0,0,ratio,0,0]});renderTasks.set(n,renderTask);await renderTask.promise;if(renderTasks.get(n)===renderTask)renderTasks.delete(n);
-    }catch(err){if(alive&&mine===generation&&err.name!=='RenderingCancelledException'){el.textContent='Не удалось показать страницу.';delete el.dataset.width;}}
-  }
-  observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){visible.add(entry.target);renderPage(entry.target);}else visible.delete(entry.target);}},{root:stage,rootMargin:'400px'});
-  for(let n=1;n<=doc.numPages;n++){const el=document.createElement('div');el.className='pdf-page';el.dataset.page=n;el.style.cssText='width:100%;min-height:640px';container.append(el);elements.push(el);observer.observe(el);}
-  resize=new ResizeObserver(()=>{const next=container.clientWidth;if(Math.abs(next-width)<3)return;width=next;clearTimeout(timer);timer=setTimeout(()=>{if(alive)visible.forEach(renderPage);},140);});resize.observe(container);
-  const input=stage.querySelector('input');function go(){const n=Math.max(1,Math.min(doc.numPages,Math.floor(Number(input.value)||1)));input.value=n;elements[n-1].scrollIntoView({block:'start',behavior:'instant'});renderPage(elements[n-1]);}
-  stage.querySelector('.pdf-go').onclick=go;input.onkeydown=ev=>{if(ev.key==='Enter')go();};
 }

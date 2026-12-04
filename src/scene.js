@@ -20,7 +20,7 @@ export class MathScene {
     this.smoothed=new T.Vector2();
     container.dataset.figure='armillary';
     try {
-      this.renderer=new T.WebGLRenderer({alpha:true,premultipliedAlpha:false,antialias:false,powerPreference:'default'});
+      this.renderer=new T.WebGLRenderer({alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'default'});
     } catch {
       this.fallback=document.createElement('div');
       this.fallback.style.cssText='position:absolute;inset:0;pointer-events:none';
@@ -123,7 +123,8 @@ export class MathScene {
     const w=this.container.clientWidth,h=this.container.clientHeight;
     if(!w||!h||!this.renderer)return;
     const budget=this.moving?820000:1350000;
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.65,Math.sqrt(budget/(w*h)))*(this.resolutionScale??1));
+    const textureLimit=this.renderer.capabilities.maxTextureSize/(2*Math.max(w,h));
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.65,textureLimit,Math.sqrt(budget/(w*h)))*(this.resolutionScale??1));
     this.renderer.setSize(w,h);
     const aspect=w/h;
     const height=Math.max(4.92,4.95/aspect);
