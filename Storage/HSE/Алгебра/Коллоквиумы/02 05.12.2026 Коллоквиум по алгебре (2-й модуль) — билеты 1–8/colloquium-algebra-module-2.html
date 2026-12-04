@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Билеты 1–8 второго коллоквиума по алгебре 5 декабря 2026 года. Определения, полные доказательства и разобранные примеры по лекциям 12–18, включая операции над матрицами и след.">
+  <meta name="description" content="Билеты 1–8 второго коллоквиума по алгебре 5 декабря 2026 года. Определения, полные доказательства и разобранные примеры по лекциям 12–18, включая транспонирование суммы и определитель произведения.">
   <title>Коллоквиум по алгебре · Билеты 1–8 — FAM</title>
   <style>
 /* Fontsource @fontsource-variable/manrope 5.3.0; Latin and Cyrillic subsets; OFL-1.1. */
@@ -738,7 +738,7 @@ SOFTWARE.
 <div class="lecture-meta"><span class="subject">Алгебра</span><span>Коллоквиум 2 · 5 декабря 2026</span></div>
 <h1>Билеты к коллоквиуму<br>по алгебре</h1>
 <p class="subtitle">Билеты 1–8 с полными доказательствами</p>
-<div class="lecture-abstract"><p>Все восемь вопросов второго коллоквиума. Обозначения, ход доказательств и основные примеры следуют материалам преподавателя. В билете 8 дополнительно разобраны свойства следа. Полные доказательства открыты по умолчанию.</p></div>
+<div class="lecture-abstract"><p>Все восемь вопросов второго коллоквиума. Обозначения, ход доказательств и основные примеры следуют материалам преподавателя. В билете 8 доказаны формулы для транспонирования суммы и определителя произведения. Полные доказательства открыты по умолчанию.</p></div>
 </header>
 <!-- FAM:CONTROLS. This toolbar belongs immediately after the lecture header. -->
       <div class="proof-toolbar" aria-label="Все доказательства">
@@ -1657,9 +1657,9 @@ V_4(1,2,3,4)
 <p>Шесть множителей соответствуют $\binom42=6$ парам. Если поменять местами $1$ и $2$, в матрице поменяются местами первые два столбца. Поэтому $V_4(2,1,3,4)=-12$.</p>
 </div><p class="note"><strong>Порядок ответа.</strong> В лемме разберите совпадение и различие фиксированных индексов. Объясните, почему вычёркивание изменённой строки или столбца сохраняет дополнение. В вычислении Вандермонда укажите направление преобразований строк, знак разложения по первому столбцу и причину появления ровно всех пар индексов.</p>
 </section>
-<section class="chapter" aria-labelledby="ticket-8"><div class="chapter-kicker">Билет 8</div><h2 id="ticket-8" data-toc="Билет 8">Операции над матрицами. След матрицы</h2>
-<p class="lead">Сложение, умножение на число и умножение матриц. Определение следа. Свойства с доказательствами.</p>
-<p class="endnote">Операции, обозначения и номера свойств 1–13 даны по лекции 27.11 и раздаточному материалу «Матрицы и операции над ними», с. 1–5. След матрицы входит в билет 8 и разобран отдельно.</p>
+<section class="chapter" aria-labelledby="ticket-8"><div class="chapter-kicker">Билет 8</div><h2 id="ticket-8" data-toc="Билет 8">Операции над матрицами. Определитель произведения</h2>
+<p class="lead">Сложение, умножение на число и умножение матриц. Транспонирование суммы. Теорема об определителе произведения. Свойства с доказательствами.</p>
+<p class="endnote">Операции, обозначения и номера свойств 1–13 даны по лекции 27.11 и раздаточному материалу «Матрицы и операции над ними», с. 1–5.</p>
 <div class="statement definition" id="matrix-operations"><div class="block-label">Определения</div><h3>Размер матрицы и три операции</h3>
 <p>Пусть $K$ — ассоциативное коммутативное кольцо с единицей $1$. Примеры: $\mathbb Z,\mathbb Q,\mathbb R,\mathbb C$. Пишем $A=(a_{ij})\in M_{m\times n}(K)$, если у $A$ $m$ строк и $n$ столбцов, а все $a_{ij}$ принадлежат $K$. Первый индекс указывает строку, второй — столбец. При $m=n$ пишем $M_n(K)$. Матрицы равны, если у них совпадают размеры и элементы на всех соответствующих местах.</p>
 <ol>
@@ -1807,6 +1807,20 @@ g_{ij}&amp;=\sum_{x=1}^n\sum_{t=1}^k a_{ix}(b_{xt}c_{tj})
 <span class="qed" aria-label="Что и требовалось доказать">□</span>
 </div></div>
 </div>
+<div class="statement theorem" id="matrix-sum-transpose"><div class="block-label">Свойство транспонирования</div><h3>Транспонирование суммы</h3>
+<p>Для матриц $A,B\in M_{m\times n}(K)$ выполняется $(A+B)^t=A^t+B^t$.</p>
+<div class="proof" id="proof-matrix-sum-transpose" data-proof>
+<div class="proof-controls" role="group" aria-label="Доказательство транспонирования суммы"><span>Доказательство</span><button data-proof-mode="idea">Идея</button><button data-proof-mode="full">Полностью</button><button data-proof-mode="hidden" class="collapse-proof">Свернуть</button></div>
+<div class="proof-idea" id="idea-matrix-sum-transpose" data-proof-idea><div class="proof-label">Идея</div><p>Транспонирование меняет местами индексы, а сложение действует поэлементно.</p></div>
+<div class="proof-full" id="full-matrix-sum-transpose" data-proof-full><div class="proof-label">Доказательство</div>
+<p>Обе матрицы имеют размер $n\times m$. Для $1\le i\le n$, $1\le j\le m$ сравним их элементы.</p>
+<div class="equation">\[
+((A+B)^t)_{ij}=(A+B)_{ji}=a_{ji}+b_{ji}=(A^t)_{ij}+(B^t)_{ij}=(A^t+B^t)_{ij}.
+\]</div>
+<p>Равенство всех соответствующих элементов даёт $(A+B)^t=A^t+B^t$. Аналогично для $\alpha\in K$ имеем $((\alpha A)^t)_{ij}=\alpha a_{ji}=(\alpha A^t)_{ij}$, откуда $(\alpha A)^t=\alpha A^t$.</p>
+<span class="qed" aria-label="Что и требовалось доказать">□</span>
+</div></div>
+</div>
 <div class="statement theorem" id="matrix-product-transpose"><div class="block-label">Свойство 13</div><h3>Транспонирование произведения</h3>
 <p>Если $A\in M_{m\times n}(K)$ и $B\in M_{n\times k}(K)$, то $(AB)^t=B^tA^t$.</p>
 <div class="proof" id="proof-matrix-product-transpose" data-proof>
@@ -1824,66 +1838,32 @@ g_{ij}&amp;=\sum_{x=1}^n\sum_{t=1}^k a_{ix}(b_{xt}c_{tj})
 <p>Перестановка коэффициентов в каждом слагаемом законна по коммутативности умножения в $K$. Совпадение всех элементов завершает доказательство.</p>
 <span class="qed" aria-label="Что и требовалось доказать">□</span>
 </div></div>
-<p>Для сложения порядок не меняется. Матрицы $(A+B)^t$ и $A^t+B^t$ имеют размер $n\times m$, а на месте $(i,j)$ в обеих стоит $a_{ji}+b_{ji}$. Поэтому $(A+B)^t=A^t+B^t$. Аналогично $(\alpha A)^t=\alpha A^t$: на месте $(i,j)$ стоит $\alpha a_{ji}$.</p>
 </div>
-<div class="statement definition" id="matrix-trace"><div class="block-label">Определение</div><h3>След квадратной матрицы</h3>
-<p>Следом матрицы $A=(a_{ij})\in M_n(K)$ называется сумма элементов её главной диагонали, то есть мест с одинаковыми номерами строки и столбца.</p>
+<div class="statement theorem featured" id="matrix-product-determinant"><div class="block-label">Теорема</div><h3>Определитель произведения</h3>
+<p>Для квадратных матриц $A,B\in M_n(K)$ над полем $K$ выполняется</p>
 <div class="equation">\[
-\operatorname{tr} A=a_{11}+a_{22}+\dots+a_{nn}=\sum_{i=1}^{n}a_{ii}.
+\det(AB)=\det A\cdot\det B.
 \]</div>
-<p>След — элемент $K$. Например, $\operatorname{tr}O=0$ и $\operatorname{tr}E_n=\underbrace{1+\dots+1}_{n}$. В определении матрица квадратная. В следующем свойстве множители могут быть прямоугольными, поскольку след берётся от их квадратных произведений.</p>
-</div>
-<div class="statement theorem" id="matrix-trace-linear"><div class="block-label">Свойства следа</div><h3>Линейность и транспонирование</h3>
-<p>Для $A,B\in M_n(K)$ и $\alpha\in K$ выполняются $\operatorname{tr}(A+B)=\operatorname{tr}A+\operatorname{tr}B$, $\operatorname{tr}(\alpha A)=\alpha\operatorname{tr}A$ и $\operatorname{tr}A^t=\operatorname{tr}A$.</p>
-<div class="proof" id="proof-matrix-trace-linear" data-proof>
-<div class="proof-controls" role="group" aria-label="Доказательство: Линейность следа и транспонирование"><span>Доказательство</span><button data-proof-mode="idea">Идея</button><button data-proof-mode="full">Полностью</button><button data-proof-mode="hidden" class="collapse-proof">Свернуть</button></div>
-<div class="proof-idea" id="idea-matrix-trace-linear" data-proof-idea><div class="proof-label">Идея</div><p>На диагонали сложение и умножение на скаляр работают поэлементно. Транспонирование сохраняет каждое место диагонали.</p></div>
-<div class="proof-full" id="full-matrix-trace-linear" data-proof-full><div class="proof-label">Доказательство</div>
-<p>Для каждого $i$ от $1$ до $n$ имеем $(A+B)_{ii}=a_{ii}+b_{ii}$, $(\alpha A)_{ii}=\alpha a_{ii}$ и $(A^t)_{ii}=a_{ii}$. Складывая эти равенства по $i$, получаем</p>
+<div class="proof" id="proof-matrix-product-determinant" data-proof>
+<div class="proof-controls" role="group" aria-label="Доказательство теоремы об определителе произведения"><span>Доказательство</span><button data-proof-mode="idea">Идея</button><button data-proof-mode="full">Полностью</button><button data-proof-mode="hidden" class="collapse-proof">Свернуть</button></div>
+<div class="proof-idea" id="idea-matrix-product-determinant" data-proof-idea><div class="proof-label">Идея</div><p>Каждая строка $AB$ — линейная комбинация строк $B$. Раскроем определитель по всем строкам. Слагаемые с повторяющимися строками обнулятся, а остальные дадут $\det B$, умноженный на полное развёртывание $\det A$.</p></div>
+<div class="proof-full" id="full-matrix-product-determinant" data-proof-full><div class="proof-label">Доказательство</div>
+<p>Обозначим строки $B$ через $b_1,\ldots,b_n$. По правилу умножения $i$-я строка $AB$ равна $\sum_{k=1}^n a_{ik}b_k$. Запишем $\det(r_1,\ldots,r_n)$ для определителя матрицы со строками $r_1,\ldots,r_n$ в указанном порядке. Применяя <a href="#full-add-row">аддитивность</a> и <a href="#full-scale-row">вынесение скаляра</a> к каждой строке, получаем</p>
 <div class="equation">\[
-\begin{aligned}
-\operatorname{tr}(A+B)&amp;=\sum_{i=1}^n(a_{ii}+b_{ii})
-=\sum_{i=1}^n a_{ii}+\sum_{i=1}^n b_{ii}=\operatorname{tr}A+\operatorname{tr}B,\\
-\operatorname{tr}(\alpha A)&amp;=\sum_{i=1}^n \alpha a_{ii}
-=\alpha\sum_{i=1}^n a_{ii}=\alpha\operatorname{tr}A,\\
-\operatorname{tr}A^t&amp;=\sum_{i=1}^n (A^t)_{ii}
-=\sum_{i=1}^n a_{ii}=\operatorname{tr}A.
-\end{aligned}
+\det(AB)=\sum_{k_1,\ldots,k_n=1}^n
+a_{1k_1}\cdots a_{nk_n}\det(b_{k_1},\ldots,b_{k_n}).
 \]</div>
+<p>Если какие-то $k_i$ совпадают, <a href="#full-equal-rows">две строки определителя одинаковы</a> и это слагаемое равно нулю. Если все $k_i$ различны, то $k_i=\sigma(i)$ для единственной $\sigma\in S_n$. Строки $b_{\sigma(1)},\ldots,b_{\sigma(n)}$ получаются из строк $B$ перестановкой $\sigma$. Каждый <a href="#full-swap-rows">обмен строк</a> умножает определитель на $-1$, а число обменов в любом разложении $\sigma$ <a href="#full-parity-corollary">даёт знак $\varepsilon_\sigma$</a>. Поэтому $\det(b_{\sigma(1)},\ldots,b_{\sigma(n)})=\varepsilon_\sigma\det B$.</p>
+<div class="equation">\[
+\det(AB)=\sum_{\sigma\in S_n}\varepsilon_\sigma
+\left(\prod_{i=1}^n a_{i,\sigma(i)}\right)\det B
+=\det A\cdot\det B.
+\]</div>
+<p>Последнее равенство следует из формулы полного развёртывания определителя $A$. Доказательство применимо и к вырожденным матрицам.</p>
 <span class="qed" aria-label="Что и требовалось доказать">□</span>
 </div></div>
 </div>
-<div class="statement theorem featured" id="matrix-trace-cyclic"><div class="block-label">Свойство следа</div><h3>След произведения</h3>
-<p>Пусть $A\in M_{m\times n}(K)$ и $B\in M_{n\times m}(K)$. Тогда $\operatorname{tr}(AB)=\operatorname{tr}(BA)$. Матрицы $AB$ и $BA$ имеют порядки $m$ и $n$ соответственно.</p>
-<div class="proof" id="proof-matrix-trace-cyclic" data-proof>
-<div class="proof-controls" role="group" aria-label="Доказательство: Циклическое свойство следа"><span>Доказательство</span><button data-proof-mode="idea">Идея</button><button data-proof-mode="full">Полностью</button><button data-proof-mode="hidden" class="collapse-proof">Свернуть</button></div>
-<div class="proof-idea" id="idea-matrix-trace-cyclic" data-proof-idea><div class="proof-label">Идея</div><p>В обоих следах суммируются произведения $a_{it}b_{ti}$ по всем $i,t$. Во втором следе коэффициенты и порядок обхода индексов меняются местами.</p></div>
-<div class="proof-full" id="full-matrix-trace-cyclic" data-proof-full><div class="proof-label">Доказательство</div>
-<p>В элементе $(i,i)$ матрицы $AB$ суммируем по $t=1,\dots,n$. В элементе $(t,t)$ матрицы $BA$ суммируем по $i=1,\dots,m$. Поэтому</p>
-<div class="equation">\[
-\begin{aligned}
-\operatorname{tr}(AB)&amp;=\sum_{i=1}^{m}\sum_{t=1}^{n}a_{it}b_{ti}\\
-&amp;=\sum_{t=1}^{n}\sum_{i=1}^{m}b_{ti}a_{it}
-=\sum_{t=1}^{n}(BA)_{tt}=\operatorname{tr}(BA).
-\end{aligned}
-\]</div>
-<p>Средний переход использует коммутативность умножения коэффициентов и перегруппировку конечной суммы. При любом порядке каждый член соответствует ровно одной паре $(i,t)$.</p>
-<span class="qed" aria-label="Что и требовалось доказать">□</span>
-</div></div>
-<p>Для трёх квадратных матриц одного порядка можно циклически сдвигать множители. По ассоциативности и доказанному свойству $\operatorname{tr}(A(BC))=\operatorname{tr}((BC)A)$, значит, $\operatorname{tr}(ABC)=\operatorname{tr}(BCA)$, а ещё один сдвиг даёт $\operatorname{tr}(CAB)$.</p>
-</div>
-<div class="worked-example" id="matrix-trace-example"><div class="block-label">Пример</div><h3>Один след у произведений разных порядков</h3>
-<div class="equation">\[
-A=\begin{pmatrix}1&amp;2&amp;0\\0&amp;-1&amp;3\end{pmatrix},\qquad
-B=\begin{pmatrix}2&amp;0\\1&amp;1\\-1&amp;2\end{pmatrix}.
-\]</div>
-<div class="equation">\[
-AB=\begin{pmatrix}4&amp;2\\-4&amp;5\end{pmatrix},\qquad
-BA=\begin{pmatrix}2&amp;4&amp;0\\1&amp;1&amp;3\\-1&amp;-4&amp;6\end{pmatrix}.
-\]</div>
-<p>У $AB$ след равен $4+5=9$, у $BA$ — $2+1+6=9$. В <a href="#matrix-order-example">примере с доски</a> следы тоже совпадают: $0+3=5-2=3$. При этом $\operatorname{tr}A=5$ и $\operatorname{tr}B=2$ для той пары, так что $\operatorname{tr}(AB)=3\ne 5\cdot2$. У следа нет свойства умножения следов множителей.</p>
-</div>
-<p class="note"><strong>Порядок ответа.</strong> Назовите допустимые размеры каждой операции. Сформулируйте свойства 1–13 и докажите их сравнением элементов. В ассоциативности объясните обмен порядком суммирования. Затем определите след, докажите линейность, сохранение при транспонировании и равенство следов $AB$ и $BA$.</p>
+<p class="note"><strong>Порядок ответа.</strong> Назовите допустимые размеры каждой операции. Сформулируйте свойства 1–13 и докажите их сравнением элементов. В ассоциативности объясните обмен порядком суммирования. Докажите формулу для транспонирования суммы поэлементно. В теореме об определителе произведения объясните, почему в сумме остаются только перестановки строк и откуда берётся их знак.</p>
 </section>
 <section class="chapter" aria-labelledby="lecture-sources"><div class="chapter-kicker">Оригиналы</div><h2 id="lecture-sources" data-toc="Источники">Источники</h2>
 <ul>
@@ -1895,7 +1875,6 @@ BA=\begin{pmatrix}2&amp;4&amp;0\\1&amp;1&amp;3\\-1&amp;-4&amp;6\end{pmatrix}.
 <li><strong>«Миноры и алгебраические дополнения»</strong> (<code>Миноры.pdf</code>), с. 1–6. Миноры и лемма (билет 5), теорема Лапласа и её следствия (билет 6).</li>
 <li><strong>«Лемма об умножении на свои и чужие»</strong>, с. 1–2. Лемма и вычисление определителя Вандермонда (билет 7).</li>
 <li><strong>«Матрицы и операции над ними»</strong> (<code>операции над матрицами.pdf</code>), с. 1–5, и запись лекции 27.11. Определения, примеры и свойства операций для билета 8.</li>
-<li>Р. Мелроуз, <a href="https://math.mit.edu/~rbm/iml/Chapter3.pdf">Introduction to Microlocal Analysis, § 3.5</a>. Определение следа и поэлементное доказательство циклического свойства.</li>
 <li><a href="https://djvu.online/file/D2GCKEbVI7bi1">А. И. Кострикин. Введение в алгебру. Ч. 1. Основы алгебры, гл. 3</a>, § 2 и § 3. Разложения определителей и вычисление Вандермонда.</li>
 </ul>
 </section>
